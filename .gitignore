@@ -1,0 +1,6 @@
+data/raw/
+*.wav
+*.mp3
+*.flac
+.venv/
+__pycache__/
