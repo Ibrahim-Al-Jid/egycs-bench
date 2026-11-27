@@ -1,0 +1,10 @@
+# Seed reading prompts written for this project (our own text, original). They are PROMPTS, not data or results.
+# Each line: Arabic sentence with English terms in Latin script. Annotators mark terms during Phase 1b.
+لازم نخلص الـ deadline بتاع المشروع قبل يوم الخميس
+عملت merge request امبارح بس لسه مستني الـ review
+الـ server وقع الصبح وكل الـ users مش عارفين يدخلوا
+ابعتلي الـ link على الـ group عشان نبدأ الـ meeting
+محتاج أعمل update للـ app قبل ما نرفعه على الـ store
+الـ bug ده بيظهر بس لما تفتح الـ settings
+هنجرب الـ feature الجديدة على نسخة الـ beta الأول
+الـ password بتاعي اتغير وبقيت مش قادر أعمل login

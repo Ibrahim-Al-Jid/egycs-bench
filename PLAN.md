@@ -1,21 +1,21 @@
 # PLAN: EgyCS-Bench
 
-Owner: Ibrahim Hamdy. Status legend: TODO / DOING / DONE. Nothing is DONE yet.
+Owner: Ibrahim Hamdy. Status legend: TODO / DOING / DONE. Updated 2026-11-28.
 
 ## Goal
 Show, with reproducible measurements, how well open ASR models handle Egyptian-Arabic/English code-switching, and whether a small corrector improves it.
 
-## Phase 0: Data licence check (BLOCKS ALL AUDIO WORK) [TODO]
+## Phase 0: Data licence check (BLOCKS ALL AUDIO WORK) [DONE for the desk check; publisher confirmation for ArzEn still PENDING]
 - Read each source's own licence page before downloading. Record verdicts in DATA_LICENSES.md.
 - Do not commit any audio or transcripts until the licence allows redistribution. Until then commit manifests and scripts that fetch data to the user's own machine.
 - Plan B for data: record our own consented set (see Phase 1b).
 
-## Phase 1: Evaluation set [TODO]
+## Phase 1: Evaluation set [DOING: protocol, consent template, manifest schema + validator, 8 seed prompts done; no recordings, no volunteers yet]
 - 1a. Use ArzEn only if its licence is confirmed from the publisher (see DATA_LICENSES.md for the conflicting claims found).
 - 1b. Self-recorded set: 100 to 300 short clips from volunteer speakers reading tech-mixed sentences and speaking freely, with written consent and no personal data. Label every English term span by hand, two annotators, report agreement.
 - 1c. Split: dev / test, speaker-disjoint. Test is never used for tuning.
 
-## Phase 2: Metrics [TODO]
+## Phase 2: Metrics [DOING: normalisation, WER, CER, term preservation, bootstrap CI and 25 unit tests done. Known limit: Arabic clitics attached to a transliterated term (e.g. the article) count as missing; not yet handled]
 - WER, CER after Arabic normalisation (alef variants, ta marbuta, diacritics).
 - Term preservation rate: share of annotated English terms that appear in the hypothesis as Latin script, transliterated Arabic, or missing (three separate counts).
 - Unit tests with hand-made cases before any model is run.
