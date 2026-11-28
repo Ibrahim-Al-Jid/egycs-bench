@@ -4,3 +4,4 @@ data/raw/
 *.flac
 .venv/
 __pycache__/
+results/.cache/

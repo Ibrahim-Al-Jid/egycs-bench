@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from egycs import normalize, wer, cer, Term, classify_term, term_preservation, bootstrap_ci
+from egycs.metrics import bootstrap_corpus_ratio
 
 
 class TestNormalize(unittest.TestCase):
@@ -94,6 +95,17 @@ class TestBootstrap(unittest.TestCase):
         a = bootstrap_ci([0.0, 1.0, 0.0, 1.0, 1.0], seed=1)
         self.assertEqual(a, bootstrap_ci([0.0, 1.0, 0.0, 1.0, 1.0], seed=1))
         self.assertLessEqual(a[0], a[1])
+
+
+class TestCorpusBootstrap(unittest.TestCase):
+    def test_constant_ratio(self):
+        self.assertEqual(bootstrap_corpus_ratio([(1, 4)] * 5), (0.25, 0.25))
+
+    def test_brackets_point_estimate(self):
+        pairs = [(0, 10), (5, 10), (1, 10), (9, 10), (2, 10)]
+        lo, hi = bootstrap_corpus_ratio(pairs)
+        self.assertLessEqual(lo, 17 / 50)
+        self.assertGreaterEqual(hi, 17 / 50)
 
 
 if __name__ == "__main__":

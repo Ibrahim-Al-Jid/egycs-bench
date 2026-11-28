@@ -10,7 +10,7 @@ Show, with reproducible measurements, how well open ASR models handle Egyptian-A
 - Do not commit any audio or transcripts until the licence allows redistribution. Until then commit manifests and scripts that fetch data to the user's own machine.
 - Plan B for data: record our own consented set (see Phase 1b).
 
-## Phase 1: Evaluation set [DOING: protocol, consent template, manifest schema + validator, 8 seed prompts done; no recordings, no volunteers yet]
+## Phase 1: Evaluation set [DOING (licence for recordings decided: CC BY 4.0; speaker recruitment not started, needs people): protocol, consent template, manifest schema + validator, 8 seed prompts done; no recordings, no volunteers yet]
 - 1a. Use ArzEn only if its licence is confirmed from the publisher (see DATA_LICENSES.md for the conflicting claims found).
 - 1b. Self-recorded set: 100 to 300 short clips from volunteer speakers reading tech-mixed sentences and speaking freely, with written consent and no personal data. Label every English term span by hand, two annotators, report agreement.
 - 1c. Split: dev / test, speaker-disjoint. Test is never used for tuning.
@@ -20,7 +20,7 @@ Show, with reproducible measurements, how well open ASR models handle Egyptian-A
 - Term preservation rate: share of annotated English terms that appear in the hypothesis as Latin script, transliterated Arabic, or missing (three separate counts).
 - Unit tests with hand-made cases before any model is run.
 
-## Phase 3: Baselines [DOING: harness, adapter interface, Whisper adapter (untested against real weights), run_eval and leaderboard scripts done and tested with a SIMULATION mock. No model has been run: blocked on audio]
+## Phase 3: Baselines [PARTIAL: 3 Whisper sizes measured on a FLEURS ar_eg control subset (not code-switched). Arabic-specific models and the real code-switched set still TODO]
 - Run 5 to 8 open ASR models (Whisper family, plus Arabic-specific open models chosen from current model cards). Pin versions and decoding settings.
 - Output: one table, per-model WER, CER, term preservation, speed on the same CPU/GPU, with hardware stated.
 
@@ -29,7 +29,7 @@ Show, with reproducible measurements, how well open ASR models handle Egyptian-A
 - Option B: prompted LLM with the lexicon as context, run offline, cost stated.
 - Train data: synthetic splice of lexicon terms into Arabic sentences (labeled SYNTHETIC). Evaluate only on the held-out real set.
 
-## Phase 5: Leaderboard + docs [DOING: leaderboard generator done; no real rows, error analysis and model card not started]
+## Phase 5: Leaderboard + docs [PARTIAL: leaderboard (docs/leaderboard.md) and docs/method.md written; error analysis on code-switched data not possible yet]
 - Static leaderboard page, error analysis, model card, honest limitations (speaker count, accents, domain).
 
 ## Definition of done

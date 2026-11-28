@@ -6,7 +6,7 @@ Status: TEMPLATE. Not yet reviewed by anyone qualified. Have it checked before c
 I agree to take part in EgyCS-Bench, an open research project on speech recognition of Egyptian Arabic mixed with English.
 
 1. I will read sentences aloud and/or speak freely for about 10 to 20 minutes. I choose not to say anything personal.
-2. My recordings may be published in an open dataset with a licence stated in the repo, and used to test and train speech models by anyone.
+2. My recordings may be published in an open dataset under the CC BY 4.0 licence (anyone may reuse them if they credit the project), and used to test and train speech models by anyone.
 3. My name is not published. I get a speaker ID (for example S01). I may share age range, gender and region if I want; both are optional.
 4. I can withdraw before publication by telling the project owner. After publication, I can ask for removal from future releases, but copies already downloaded cannot be recalled.
 5. I am 18 or older.
@@ -26,4 +26,4 @@ Signed: ____________  Date: ________  Speaker ID (filled by owner): ______
 
 ## Owner notes
 - Keep signed forms offline. Never commit them.
-- Licence for published recordings is not chosen yet. Decision needed from the owner (suggestion to evaluate: CC BY 4.0; CC0 is simplest for reuse).
+- Licence for published recordings: CC BY 4.0 (decided 2026-11-28).

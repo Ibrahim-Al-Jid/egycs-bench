@@ -36,4 +36,30 @@ class WhisperAdapter:
         return out["text"]
 
 
-REGISTRY: Dict[str, Callable] = {"whisper": WhisperAdapter}
+class FasterWhisperAdapter:
+    """faster-whisper (CTranslate2), CPU int8, greedy decoding, no VAD, temperature 0, no previous-text conditioning.
+    Free path: weights download from Hugging Face without an account."""
+    simulation = False
+
+    def __init__(self, model_id: str, revision: str, language: str = "ar"):
+        self.name = model_id
+        self.settings = {"model_id": model_id, "revision": revision, "language": language, "beam_size": 1,
+                         "temperature": 0.0, "vad_filter": False, "condition_on_previous_text": False,
+                         "compute_type": "int8", "device": "cpu", "cpu_threads": 1}
+        self._m = None
+
+    def load(self):
+        if self._m is None:
+            import faster_whisper
+            self.settings["faster_whisper_version"] = faster_whisper.__version__
+            self._m = faster_whisper.WhisperModel(self.name, device="cpu", compute_type="int8",
+                                                  cpu_threads=1, revision=self.settings["revision"])
+
+    def transcribe(self, wav_path: str) -> str:
+        self.load()
+        segs, _ = self._m.transcribe(wav_path, language=self.settings["language"], beam_size=1,
+                                     temperature=0.0, vad_filter=False, condition_on_previous_text=False)
+        return " ".join(s.text.strip() for s in segs)
+
+
+REGISTRY: Dict[str, Callable] = {"whisper": WhisperAdapter, "faster-whisper": FasterWhisperAdapter}

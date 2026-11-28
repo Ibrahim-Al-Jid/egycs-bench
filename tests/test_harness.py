@@ -30,3 +30,22 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestResume(unittest.TestCase):
+    def test_cache_resume(self):
+        import tempfile
+        from egycs.harness import Partial
+        rows = [dict(ROWS[0], clip_id=str(i)) for i in range(3)]
+        calls = []
+
+        class A(MockAdapter):
+            def transcribe(self, p):
+                calls.append(p); return "x"
+        c = os.path.join(tempfile.mkdtemp(), "c.jsonl")
+        with self.assertRaises(Partial):
+            evaluate(A({}), rows, "u", "test", c, budget_s=-1)  # budget already spent: nothing run
+        evaluate(A({}), rows, "u", "test", c)
+        n = len(calls)
+        evaluate(A({}), rows, "u", "test", c)
+        self.assertEqual(len(calls), n)  # second full run uses cache only

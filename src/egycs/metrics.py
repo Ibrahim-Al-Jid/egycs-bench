@@ -95,3 +95,18 @@ def bootstrap_ci(values: Sequence[float], n_boot: int = 1000, seed: int = 0, alp
         raise ValueError("no values")
     means = sorted(sum(values[rng.randrange(n)] for _ in range(n)) / n for _ in range(n_boot))
     return means[int(alpha / 2 * n_boot)], means[int((1 - alpha / 2) * n_boot) - 1]
+
+
+def bootstrap_corpus_ratio(pairs, n_boot: int = 1000, seed: int = 0, alpha: float = 0.05):
+    """Percentile bootstrap CI of a corpus-level ratio sum(err)/sum(n), resampling clips."""
+    import random
+    rng = random.Random(seed)
+    n = len(pairs)
+    if n == 0:
+        raise ValueError("no pairs")
+    vals = []
+    for _ in range(n_boot):
+        s = [pairs[rng.randrange(n)] for _ in range(n)]
+        vals.append(sum(e for e, _ in s) / sum(k for _, k in s))
+    vals.sort()
+    return vals[int(alpha / 2 * n_boot)], vals[int((1 - alpha / 2) * n_boot) - 1]
