@@ -1,0 +1,13 @@
+{"_note": "Seed lexicon written for this project (own work). Arabic spellings are plausible transliterations, NOT measured from any speech. Extend and verify with annotators.",
+ "terms": [
+  {"latin": "deadline", "arabic_variants": ["ديدلاين", "ديد لاين"]},
+  {"latin": "merge request", "arabic_variants": ["ميرج ريكويست"]},
+  {"latin": "review", "arabic_variants": ["ريفيو", "ريڤيو"]},
+  {"latin": "server", "arabic_variants": ["سيرفر"]},
+  {"latin": "meeting", "arabic_variants": ["ميتنج"]},
+  {"latin": "bug", "arabic_variants": ["باج"]},
+  {"latin": "update", "arabic_variants": ["اب ديت", "ابديت"]},
+  {"latin": "password", "arabic_variants": ["باسورد"]},
+  {"latin": "login", "arabic_variants": ["لوجين"]},
+  {"latin": "link", "arabic_variants": ["لينك"]}
+ ]}
